@@ -223,9 +223,10 @@ Lineages in a sweep
 Three errors in the sweep phase changed diversity near a sweep (issue
 #164; found and fixed by Nate Pope in #165 and #166). discoal 2.0 corrects
 all three, and its hard sweep now agrees with an exact two-locus solver
-within 0.3% (markers at 0.1 and 0.2 units of s, alpha = 100), with the
-selected site at the end or in the middle of the locus. The output of all sweeps (``-ws``, ``-wd``, ``-wn``, ``-R``, soft and
-partial sweeps) changes.
+within the noise of 120,000 replicates (at most 0.7%, \|z\| < 2; markers at
+0.1 and 0.2 units of s from a selected site at the end of the locus,
+alpha = 100; ``testing/sweep_flank_check.py``). The output of all sweeps
+(``-ws``, ``-wd``, ``-wn``, ``-R``, soft and partial sweeps) changes.
 
 - **Background changes.** During a sweep, a lineage is on the beneficial or
   the wild-type background. A crossover between the selected site and the
@@ -240,8 +241,8 @@ partial sweeps) changes.
   in small steps of time. When the trajectory reached its last step, the
   wait stopped, and discoal then carried out an event even if none had been
   drawn: often a coalescence. This error is largest when the locus has
-  little recombination (on a locus of two sites, diversity next to the
-  selected site was 10% too low).
+  little recombination (on a locus of two sites, with the other errors
+  fixed, diversity next to the selected site was 10% too low).
 - **The origin of the allele.** A new mutation is one copy, so at the end of
   its trajectory the lineages that carry it have one ancestor. discoal let
   those that were still apart continue into the neutral phase, which gave
@@ -254,7 +255,8 @@ and msprime now differ by more than before. Forward simulations in SLiM
 (``testing/slim_sweep_check.py``, alpha = 100) give more total branch
 length than discoal: about 2% more at N = 1000 (s = 0.1 per generation), and
 1% or less at N = 5000 (s = 0.02). This is the difference between
-Wright-Fisher generations and the diffusion, which becomes smaller with s.
+Wright-Fisher generations and the diffusion, which is smaller when s is
+smaller.
 
 A fourth error was in the trajectory of a sweep from standing variation
 (``-f``). The allele becomes beneficial when its frequency first reaches f0,
@@ -262,8 +264,10 @@ forward in time, and stays beneficial after that, also if its frequency
 falls below f0 again. Back in time, the beneficial phase therefore ends at
 the last passage of the frequency through f0. discoal ended it at the first,
 and so left out the times that the frequency fell below f0 and came back.
-Diversity near a soft sweep was up to 1.5% too low (f0 = 0.05, alpha = 100)
-against a forward simulation of the model
+Diversity near a soft sweep was too low: by 1.5% with selection (``-ws``,
+f0 = 0.05, alpha = 100) against a forward simulation of the model, and by 3
+to 10% for a neutral fixation from f0 (``-wn -f``, f0 = 0.1 and 0.3), which
+must give the same diversity as one without ``-f``
 (``testing/soft_sweep_check.py``). Deterministic trajectories (``-wd``)
 never come back above f0 and do not change.
 

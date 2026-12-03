@@ -30,8 +30,8 @@ What to expect (12000 replicates at N = 1000, 3000 at N = 5000): SLiM is
 a Wright-Fisher population with discrete generations, and discoal follows
 the diffusion. With alpha = 100, SLiM's total branch length is about 2%
 above discoal's at N = 1000 (s = 0.1 per generation) and 1% or less above at
-N = 5000 (s = 0.02), for hard and soft sweeps alike; the difference
-becomes smaller with s. discoal's sweeps match exact diffusion references:
+N = 5000 (s = 0.02), for hard and soft sweeps alike; the difference is
+smaller when s is smaller. discoal's sweeps match exact diffusion references:
 testing/sweep_flank_check.py and testing/soft_sweep_check.py. Until the
 sweep fixes of issue #164, the soft sweep was a further 1.5% below. msprime's
 hard sweep agrees with discoal at this alpha, but it has two of the errors

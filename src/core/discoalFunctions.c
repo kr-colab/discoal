@@ -1710,15 +1710,19 @@ static double sweepStepBack(char sweepMode, double tInc, double x, double alphaE
  * t), it is run ahead with the same steps until it comes back above f0 or
  * reaches one copy. If it comes back, the steps belong to the beneficial
  * phase: they go into buf and the number of steps is returned, with the
- * last frequency in *xOut. If it reaches one copy first, the beneficial
- * phase ends here: 0 is returned, and the steps are not used. The steps
- * read population 0's size with the shapes in force at t; a size change in
- * the next interval would start late, by at most the length of the
- * excursion. */
+ * last frequency in *xOut. If it reaches one copy first, or starts there,
+ * the beneficial phase ends here: 0 is returned, and the steps are not
+ * used. The steps read population 0's size with the shapes in force at t,
+ * so a size change in the next interval starts late by the length of the
+ * excursion. That is a few hundred steps for a selected sweep, but with
+ * -wn, whose steps are neutral, a long excursion can last a large part of
+ * 4N generations. */
 static long sweepExcursionBelowF0(char sweepMode, double x, double t, double tIncOrig,
 	double alpha, double minF, float **buf, long *cap, double *xOut){
 	const double N_0 = (double) EFFECTIVE_POPN_SIZE;
 	long m = 0;
+	const double n0 = floor(N_0 * sizeAt(0, t));
+	if (n0 < 1.0 || x <= 1.0 / (2.0 * n0)) return 0;
 	for (;;) {
 		t += tIncOrig;
 		const double sr = sizeAt(0, t);
